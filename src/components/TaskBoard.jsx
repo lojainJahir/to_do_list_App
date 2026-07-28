@@ -1,6 +1,6 @@
 import Inputbar from "./inputbar"
 import { useState } from "react";
-
+import FilterBar from "./FilterBar";
 import Tasks from "./taskCard";
 
 function Taskboard({ tasks, setTasks }) {
@@ -20,11 +20,24 @@ function Taskboard({ tasks, setTasks }) {
     setTasks(updatedTasks);
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
   }
+  {/* filter*/ }
+  const [filter, setFilter] = useState("All");
 
+
+  const completedTasks = tasks.filter((task) => task.isCompleted);
+  const activeTasks = tasks.filter(task => !task.isCompleted);
+
+  let tasksToBeRendered = tasks;
+  if (filter == "Completed") { tasksToBeRendered = completedTasks }
+  else if (filter == "Active") { tasksToBeRendered = activeTasks }
+  else { tasksToBeRendered = tasks }
+
+
+  {/* filter*/ }
   return (
     <div className="flex flex-col justify-between ">
 
-      <div className="flex justify-between flex-col gap-0.5 rounded-xl border border-amber-50 shadow-2xl bg-white w-180 px-4 py-4">
+      <div className="flex justify-between flex-col gap-0.5 rounded-xl border border-amber-50 shadow-sm bg-white w-180 px-4 py-4">
         <span className="font-semibold text-lg text-gray-500 ">
           NEW TASKS
         </span>
@@ -60,9 +73,12 @@ function Taskboard({ tasks, setTasks }) {
         </div>
 
 
+
+
       </div>
+      <FilterBar filter={filter} setFilter={setFilter} />
       {/* the task  tabs*/}
-      <Tasks tasks={tasks} handleComClick={handleComClick} handleDelete={handleDelete} />
+      <Tasks tasks={tasksToBeRendered} handleComClick={handleComClick} handleDelete={handleDelete} />
 
     </div>
   );
