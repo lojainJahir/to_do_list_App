@@ -26,10 +26,10 @@ function Inputbar({ tasks, setTasks, priority }) {
     }
 
     return (
-        <div className="flex justify-between gap-2">
-            <div className="rounded-full bg-[#EEEAE3] w-160 p-3 mt-3">
+        <div className="flex gap-2 w-full">
+            <div className="rounded-full bg-[#EEEAE3] flex-1 p-3 mt-3">
                 <input
-                    className="outline-none text-lg"
+                    className="outline-none text-lg w-full bg-transparent"
                     type="text"
                     value={input}
                     onChange={handleInput}
@@ -39,7 +39,7 @@ function Inputbar({ tasks, setTasks, priority }) {
 
             <button
                 onClick={handleAddTasks}
-                className="rounded-full py-3 px-4 mt-3 bg-purple-500 text-white font-extrabold"
+                className="rounded-full py-4 px-5 mt-3 shrink-0 bg-purple-500 text-white font-extrabold"
             >
                 +
             </button>

@@ -3,7 +3,7 @@ import logo from '../assets/logo.png';
 function Top() {
     return (
 
-        <header className="w-full flex  items-center px-8 py-2 justify-between border-b border-gray-400/60 bg-gray-100 ">
+        <header className="w-full flex items-center justify-between px-4 sm:px-8 py-2 border-b border-gray-400/60 bg-gray-100 ">
             <div className="flex  items-center  gap-3">
                 <div className="p-2 bg-[#5B4FCF] rounded-full shadow-lg">
                     <img src={logo} alt="logo" className="w-8 h-8" />

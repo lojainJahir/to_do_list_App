@@ -5,7 +5,7 @@ function FilterBar({ filter, setFilter }) {
     return (
         <>
 
-            <div className="flex justify-between items-center gap-2  p-1 bg-white  rounded-full mt-5 mb-5 w-180">
+            <div className="flex w-full lg:w-[720px] justify-between items-center gap-2 p-1 bg-white rounded-full mt-5 mb-5">
                 {["All", "Active", "Completed"].map((type) => {
 
 
@@ -16,12 +16,11 @@ function FilterBar({ filter, setFilter }) {
                             onClick={() => { setFilter(type) }}
 
 
-                            className={`px-4 py-1.5 rounded-full w-full  text-lg font-medium
-                                ${filter === type
-                                    ? " bg-purple-500 text-white" : "hover:text-white hover:shadow-lg hover:bg-purple-300"}
-                                 
-        
-                  `}
+                            className={`w-full rounded-full px-3 py-2 text-sm sm:text-lg font-normal text-gray-500
+                                   ${filter === type
+                                    ? "bg-purple-500 text-white"
+                                    : "hover:bg-purple-300 hover:text-white"
+                                }`}
                         >
                             {type}
                         </button>
@@ -40,7 +39,7 @@ function FilterBar({ filter, setFilter }) {
                 <button className='rounded-lg bg-amber-200 '>
                     Completed
                 </button> */}
-                <div className="h-4 w-1px bg-gray-800 mx-1  " />
+                <div />
 
             </div>
 

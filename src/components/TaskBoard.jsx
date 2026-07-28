@@ -37,12 +37,12 @@ function Taskboard({ tasks, setTasks }) {
   return (
     <div className="flex flex-col justify-between ">
 
-      <div className="flex justify-between flex-col gap-0.5 rounded-xl border border-amber-50 shadow-sm bg-white w-180 px-4 py-4">
+      <div className="flex justify-between flex-col gap-0.5 rounded-xl border border-amber-50 shadow-sm bg-white w-full lg:w-[720px] px-4 py-4">
         <span className="font-semibold text-lg text-gray-500 ">
           NEW TASKS
         </span>
 
-        <div className="flex items-center gap-2 p-1 rounded-full w-fit mt-3">
+        <div className="flex flex-wrap gap-2 p-1 mt-3">
           {["Low", "Medium", "High"].map((type) => {
 
             const priorityColor =

@@ -22,25 +22,29 @@ function TaskCard({ tasks, handleComClick, handleDelete }) {
                 return (
                     <div
                         key={index}
-                        className={`flex text-lg mt-3 gap-4 rounded-xl border border-amber-50 shadow-2xl bg-white w-180 px-4 py-4 ${cardColor}`}
+                        className={`flex flex-col sm:flex-row text-lg mt-3 gap-4 rounded-xl border border-amber-50 shadow-2xl bg-white w-full lg:w-[720px] px-4 py-4 ${cardColor}`}
                     >
-                        <button onClick={() => { handleComClick(index) }}
-                            className={`rounded-full w-8 h-8 border text-white border-gray-300 ${buttonColor}`}
-                        >
-                            {task.isCompleted == true ? "✓" : ""}
-                        </button>
-                        <div className="flex flex-col flex-1">
+                        <div className="flex gap-3 items-start">
+                            <button onClick={() => { handleComClick(index) }}
+                                className={`rounded-full border text-white border-gray-300
+    w-6 h-6 text-sm
+    sm:w-8 sm:h-8 sm:text-base ${buttonColor}`}
+                            >
+                                {task.isCompleted == true ? "✓" : ""}
+                            </button>
+                            <div className="flex flex-col flex-1">
 
-                            <p className="font-medium">{task.text}</p>
-                            <span className={` self-start rounded-full text-pink-400 ${priorityColor}  inline-flex items-center justify-center gap-2 mt-2 px-3 py-1`} >
-                                {task.priority} </span>
+                                <p className="font-medium">{task.text}</p>
+                                <span className={` self-start rounded-full text-pink-400 ${priorityColor}  inline-flex items-center justify-center gap-2 mt-2 px-3 py-1`} >
+                                    {task.priority} </span>
 
 
+                            </div>
                         </div>
 
                         <button
                             onClick={() => handleDelete(index)}
-                            className="ml-auto text-red-500 hover:text-red-700 "
+                            className="sm:ml-auto self-start text-red-500 hover:text-red-700 "
                         >
                             🗑️ remove
                         </button>

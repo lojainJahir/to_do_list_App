@@ -8,7 +8,7 @@ function Sidebar({ total,
   return (
     //the prograss bar
     <div className="flex flex-col justify-around gap-4">
-      <div className="flex flex-col justify-between shadow-2xl rounded-xl bg-[#5B4FCF] px-4 py-4 w-100">
+      <div className="flex flex-col justify-between shadow-2xl rounded-xl bg-[#5B4FCF] px-4 py-4 w-full">
         <div className="flex justify-between">
           <div className="flex justify-between flex-col  ">
 
@@ -40,7 +40,7 @@ function Sidebar({ total,
       </div>
       {/* the task count tabs*/}
 
-      <div className="flex  justify-between ">
+      <div className="grid grid-cols-3 gap-3 ">
         <CountCard value={total} countName={"total"} />
         <CountCard value={active} countName={"active"} />
         <CountCard value={completedcount} countName={"completed"} />
