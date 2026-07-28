@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 function Inputbar({ tasks, setTasks, priority }) {
 
     useEffect(() => {
-        const storageTasks = JSON.parse(localStorage.getItem("tasks"));
+        const storageTasks = JSON.parse(localStorage.getItem("tasks")) || [];
         setTasks(storageTasks);
         // console.log("reloaded");
     }, []);
