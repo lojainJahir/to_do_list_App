@@ -1,6 +1,6 @@
 import Sidebar from "./components/Sidebar"
 import Head from "./components/Top"
-import Taskboard from "./components/Taskboard"
+import Taskboard from "./components/TaskBoard"
 import './index.css'
 import FilterBar from "./components/FilterBar"
 
