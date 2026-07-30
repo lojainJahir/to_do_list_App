@@ -1,11 +1,13 @@
 import Inputbar from "./inputbar"
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import FilterBar from "./FilterBar";
 import Tasks from "./taskCard";
-
+import { useContext } from "react";
+import { ToastContext } from "./ToastContex";
 function Taskboard({ tasks, setTasks }) {
 
   const [priority, setPriority] = useState("")
+  const {showHideToast} = useContext(ToastContext)
 
   function handleComClick(index) {
     const updatedTasks = [...tasks];
@@ -14,20 +16,32 @@ function Taskboard({ tasks, setTasks }) {
 
     setTasks(updatedTasks);
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+    showHideToast("The task marked Completed");
   }
   function handleDelete(index) {
     const updatedTasks = tasks.filter((_, i) => i !== index);
     setTasks(updatedTasks);
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+    showHideToast("The task removed Successfully");
   }
   {/* filter*/ }
   const [filter, setFilter] = useState("All");
 
 
-  const completedTasks = tasks.filter((task) => task.isCompleted);
-  const activeTasks = tasks.filter(task => !task.isCompleted);
+  const completedTasks = useMemo(() => {
+    return tasks.filter((task) => { return task.isCompleted; });
+  }, [tasks]);
+
+
+
+  const activeTasks = useMemo(() => {
+    return tasks.filter((task) => {
+      return !task.isCompleted;
+    });
+  }, [tasks]);
 
   let tasksToBeRendered = tasks;
+
   if (filter == "Completed") { tasksToBeRendered = completedTasks }
   else if (filter == "Active") { tasksToBeRendered = activeTasks }
   else { tasksToBeRendered = tasks }

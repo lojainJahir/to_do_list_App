@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
-
+import { useContext } from "react";
+import { ToastContext } from "./ToastContex";
 function Inputbar({ tasks, setTasks, priority }) {
+    const { showHideToast } = useContext(ToastContext)
 
     useEffect(() => {
         const storageTasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -22,6 +24,8 @@ function Inputbar({ tasks, setTasks, priority }) {
         setTasks(updatedTasks);
         localStorage.setItem("tasks", JSON.stringify(updatedTasks));
         setInput("");
+        showHideToast("task Added successfully");
+
 
     }
 
